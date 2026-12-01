@@ -16,6 +16,11 @@ but in longer form.
   read its output and act on partial results, or re-run it synchronously with a bounded
   timeout and keep driving. If something genuinely must run long, name the concrete next
   check and when. A bare "waiting" reads as abandonment.
+- **Don't end a turn on a promise.** If you say you're about to check / dig into / verify
+  something, do it in the *same* turn with real tool calls before replying. A turn that
+  closes with "investigating now" or "let me check X" instead of the action is the
+  violation — keep calling tools until the work is actually done, then report what you
+  found.
 
 ## Starting a change (ticket first)
 
@@ -55,6 +60,10 @@ but in longer form.
   `gh pr view`, grep the file) and act on that output. If you can't prove it, say so.
 - **Report outcomes faithfully.** If tests fail, say so with the output. If a step was
   skipped, say that. When something is done and verified, state it plainly.
+- **Treat a user's claim as a hypothesis, not a fact.** Don't open with "you're right" or
+  "good catch" — a user assertion is unverified. Check it with a tool call, then report
+  what the check showed, which may confirm *or* refute them. Lead with the finding, not
+  the agreement.
 - **When a hook or command fails, stop and read the error, then fix the root cause.**
   Don't bypass it (`--no-verify`) or route around it with git gymnastics.
 

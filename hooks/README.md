@@ -30,7 +30,11 @@ Hooks are activated in a `hooks` key in settings, not by the files existing. Add
 
 Only `PreToolUse` / `PostToolUse` use `matcher` (a regex on tool name; drop it to match all). The rest ignore it.
 
-Any event can run **multiple** hooks — above, `Stop` runs both `stop.sh` (brevity + persistence) and `stop-proof-check.sh` (blocks a correctness/completeness claim made with no investigation tool call that turn). They're separate files so neither touches the other's logic; list only the ones you want.
+Any event can run **multiple** hooks — above, `Stop` runs both `stop.sh` (brevity + persistence) and `stop-proof-check.sh`. They're separate files so neither touches the other's logic; list only the ones you want.
+
+`stop-proof-check.sh` blocks the final turn text when it: claims a fix is correct/complete/consistent with no investigation tool call that turn; states a mutable current fact (a flag on/off, a service up/down, a branch, a count) with no tool call that turn (earlier-turn state is stale); tells the user they're right (NO-AFFIRMATION — treat a user claim as an unverified hypothesis); or ends by *promising* action instead of doing it (NO-YIELD-ON-PROMISE). It bounces a few times then relents.
+
+`no-ask-question.sh` is an **opt-in** `PreToolUse` hook (matcher `AskUserQuestion`) that hard-blocks the radio-button question prompt, pushing the agent to ask in plain text or just decide. Drop the matcher from settings if you prefer the picker.
 
 ## Conventions
 
