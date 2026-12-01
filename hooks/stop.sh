@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Stop — fires when Claude finishes a turn. Enforces the RESPONSE RULE (brevity)
-# that a prompt stamp alone can't: if the reply is a wall of text, BLOCK and make
-# Claude rewrite it shorter. stdin JSON: { transcript_path, stop_hook_active, ... }
+# Stop — fires when Claude finishes a turn. Owns PERSISTENCE (keep-working deadline).
+# Brevity is NOT enforced here: a Stop hook runs AFTER the reply is already streamed to
+# the screen, so blocking can't shorten it — it only forces a SECOND reply underneath,
+# producing a long+short double-post. Brevity lives in the prompt stamp
+# (user-prompt-submit.sh RESPONSE RULE), the only place it can shape output before it's written.
+# stdin JSON: { transcript_path, stop_hook_active, ... }
 input=$(cat)
 
 # PERSISTENCE teeth: an active "keep working until X" directive. While the deadline
@@ -20,33 +23,8 @@ if [ -f "$deadline_file" ]; then
   rm -f "$deadline_file"
 fi
 
-# Avoid loops: if we're already continuing from a prior Stop block, let it through.
-[ "$(printf '%s' "$input" | jq -r '.stop_hook_active // false')" = "true" ] && exit 0
-
-transcript=$(printf '%s' "$input" | jq -r '.transcript_path // empty')
-[ -z "$transcript" ] && exit 0
-[ ! -f "$transcript" ] && exit 0
-
-# Last assistant text message.
-last_text=$(jq -rs '
-  [ .[] | select(.message.role == "assistant") ] | last
-  | (.message.content // []) | map(select(.type == "text") | .text) | join("\n")
-' "$transcript" 2>/dev/null)
-[ -z "$last_text" ] && exit 0
-
-# Escape hatch: the user explicitly asked for length.
-last_user=$(jq -rs '
-  [ .[] | select(.message.role == "user") ] | last | (.message.content // "")
-  | if type == "array" then (map(.text? // "") | join(" ")) else tostring end
-' "$transcript" 2>/dev/null)
-printf '%s' "$last_user" | grep -qiE 'go long|be thorough|full (survey|writeup|detail)|long answer|don.t truncate|give me everything' && exit 0
-
-chars=$(printf '%s' "$last_text" | wc -c | tr -d ' ')
-lines=$(printf '%s\n' "$last_text" | grep -c '')
-
-if [ "$chars" -gt 1000 ] || [ "$lines" -gt 14 ]; then
-  reason="RESPONSE RULE violation: your reply is ${lines} lines / ${chars} chars. HARD CAP is <=14 lines and <=1000 chars unless the user asked to 'go long'. Rewrite it: lead with the one-line answer, then cut everything that wasn't asked for — survey dumps, options menus, caveats, process narration, restating prior context. Keep only the direct answer."
-  printf '{"decision":"block","reason":%s}\n' "$(printf '%s' "$reason" | jq -Rs .)"
-  exit 0
-fi
+# No further enforcement: brevity is shaped by the prompt stamp, not here. Blocking a
+# Stop to "shorten" a reply only appends a second reply (the first is already on screen),
+# so there is nothing useful a Stop hook can do about length. Clean up any stale counter.
+rm -f "${CLAUDE_PROJECT_DIR:-.}/.claude/state/stop-brevity-attempts"
 exit 0

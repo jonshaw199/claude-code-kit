@@ -30,7 +30,9 @@ Hooks are activated in a `hooks` key in settings, not by the files existing. Add
 
 Only `PreToolUse` / `PostToolUse` use `matcher` (a regex on tool name; drop it to match all). The rest ignore it.
 
-Any event can run **multiple** hooks — above, `Stop` runs both `stop.sh` (brevity + persistence) and `stop-proof-check.sh`. They're separate files so neither touches the other's logic; list only the ones you want.
+Any event can run **multiple** hooks — above, `Stop` runs both `stop.sh` (persistence) and `stop-proof-check.sh`. They're separate files so neither touches the other's logic; list only the ones you want.
+
+A Stop hook fires *after* the reply is already on screen, so it can't shorten a reply — blocking only appends a second, shorter one underneath (a long+short double-post). That's why brevity lives in the `RESPONSE RULE` prompt stamp (which shapes output *before* it's written), not in `stop.sh`.
 
 `stop-proof-check.sh` blocks the final turn text when it: claims a fix is correct/complete/consistent with no investigation tool call that turn; states a mutable current fact (a flag on/off, a service up/down, a branch, a count) with no tool call that turn (earlier-turn state is stale); tells the user they're right (NO-AFFIRMATION — treat a user claim as an unverified hypothesis); or ends by *promising* action instead of doing it (NO-YIELD-ON-PROMISE). It bounces a few times then relents.
 
