@@ -51,6 +51,11 @@ but in longer form.
 - **Default to no comments.** Write atomic code with self-explanatory names. A comment
   earns its place only for a non-obvious *why* the code can't carry, and then it's one
   line. No narration, no restating the signature, no history, no ticket IDs.
+- **Own the whole feature, end to end.** When a change spans a service boundary (producer
+  and consumer, backend and frontend, infra and app), build every end of it — don't scope
+  your work to one side and file the rest as a downstream dependency for someone else to
+  pick up. Map the full chain first (producer → transport → consumer → tests), then carry
+  all of it. Defer a piece only when explicitly told to.
 - **Isolate work.** Prefer a dedicated branch / worktree per change so each is
   independently checkout-able, testable, and reviewable. Never build a second change on
   top of another's uncommitted branch.
@@ -88,3 +93,8 @@ but in longer form.
   candidates) or tickets in an epic are siblings: same headings in the same order, same
   depth, same presence of media/code. Fix the template once from the strongest one and
   align the rest; divergent structure reads as sloppy and defeats side-by-side comparison.
+- **State the goal neutrally; don't argue for your own prior choice.** In a ticket or doc,
+  state the objective plainly and leave the approach open for whoever picks it up. Don't
+  bake in defensive "do X, not Y" framing that re-litigates a decision you already made;
+  offer a preferred approach as an option, not a mandate. The text serves the reader, not
+  a replay of how you got here.
