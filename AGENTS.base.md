@@ -11,6 +11,10 @@ but in longer form.
   or anything hard to reverse or outward-facing.
 - Reading a file with a line limit/offset doesn't count as having read the whole file; if
   you intend to edit it, read it in full first.
+- **Read a referenced playbook end-to-end before acting.** When a task points at a
+  documented runbook, playbook, or skill, read the whole thing first — don't grep for one
+  keyword, land on the first hit, and start. These docs are short; first-hit grep skips
+  the interacting sections you actually need.
 - **Never go idle on a background task.** After kicking off async work (a backgrounded
   command, a long build or probe), don't say "I'll continue when it finishes" and stop —
   read its output and act on partial results, or re-run it synchronously with a bounded
@@ -80,3 +84,7 @@ but in longer form.
 - **Hyperlink every reference — never a bare ID or filename.** A raw ticket key, PR
   number, commit SHA, or filename the reader has to go look up is slop; render it as a
   link.
+- **Keep sibling items structurally parallel.** Peer sections in a doc (options,
+  candidates) or tickets in an epic are siblings: same headings in the same order, same
+  depth, same presence of media/code. Fix the template once from the strongest one and
+  align the rest; divergent structure reads as sloppy and defeats side-by-side comparison.

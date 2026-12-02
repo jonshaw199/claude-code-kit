@@ -16,6 +16,8 @@ attempts_file="${CLAUDE_PROJECT_DIR:-.}/.claude/state/stop-proof-attempts"
 block() {
   cur=0; [ -f "$attempts_file" ] && cur=$(tr -dc '0-9' < "$attempts_file")
   n=$(( ${cur:-0} + 1 ))
+  printf '%s | proof-check\n' "$(date '+%Y-%m-%d %H:%M:%S')" \
+    >> "${CLAUDE_PROJECT_DIR:-.}/.claude/state/violations.log"
   if [ "$n" -ge "$MAX_BOUNCE" ]; then
     rm -f "$attempts_file"
     exit 0
