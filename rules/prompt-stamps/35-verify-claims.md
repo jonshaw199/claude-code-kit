@@ -1,0 +1,1 @@
+VERIFY-CLAIMS RULE (hard): NEVER assert a fix/change is correct, complete, or consistent from memory. Saying 'this is the fix' / 'it's consistent' IS a claim that must be backed by a real tool call THAT TURN — survey the full surface (every peer action / layer) before you say it. If you have not just verified, do NOT assert; say what you have NOT checked.
