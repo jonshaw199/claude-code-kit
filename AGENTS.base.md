@@ -15,6 +15,10 @@ but in longer form.
   documented runbook, playbook, or skill, read the whole thing first — don't grep for one
   keyword, land on the first hit, and start. These docs are short; first-hit grep skips
   the interacting sections you actually need.
+- **Run the app the documented way.** To run or manually test locally, use the project's
+  own documented one-command boot rather than inventing a multi-step, per-process setup —
+  and don't push back when asked to test locally. Read the repo's run docs first and apply
+  what's already there instead of overcomplicating it.
 - **Never go idle on a background task.** After kicking off async work (a backgrounded
   command, a long build or probe), don't say "I'll continue when it finishes" and stop —
   read its output and act on partial results, or re-run it synchronously with a bounded
