@@ -80,6 +80,12 @@ but in longer form.
   the agreement.
 - **When a hook or command fails, stop and read the error, then fix the root cause.**
   Don't bypass it (`--no-verify`) or route around it with git gymnastics.
+- **For an unbiased review of your own work, run it in a fresh, isolated process.** When
+  you want an AI review of your diff to be trustworthy, don't run it inside the working
+  session — your open files, loaded tools, and the conversation bias the verdict toward
+  what you already believe. Spawn a clean process with a fixed brief and the minimum tools
+  (read + the diff), and treat its findings as the review; don't re-judge them with the
+  context you were trying to exclude.
 
 ## Writing (PRs, tickets, docs)
 
