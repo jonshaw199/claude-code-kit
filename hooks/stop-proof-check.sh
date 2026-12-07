@@ -40,7 +40,7 @@ last_text=$(jq -rs '
 
 # NO-AFFIRMATION: never tell the user they're right / validate their claim as correct. A user
 # assertion is an UNVERIFIED hypothesis, not a fact — verify it, then report what the check showed.
-if printf '%s' "$last_text" | grep -qiE "\b(you'?re|you are) (absolutely |totally |completely |so |quite |100% )?(right|correct)\b|\bgood (catch|point|call)\b|\bexactly( right)?\b|\bthat'?s (right|correct|true)\b|\byou'?re not wrong\b|\bfair (point|enough)\b|\b(nice|great|good) catch\b|\bvalid point\b"; then
+if printf '%s' "$last_text" | grep -qiE "\b(you'?re|you are) (absolutely |totally |completely |so |quite |100% )?(right|correct)\b|\bgood (catch|point|call)\b|(^|[[:space:]])exactly([.!,]|[[:space:]]+(right|correct|so|yes|this|that))|\bthat'?s (right|correct|true)\b|\byou'?re not wrong\b|\bfair (point|enough)\b|\b(nice|great|good) catch\b|\bvalid point\b"; then
   block "NO-AFFIRMATION RULE: do not tell the user they are right or validate their claim as correct. Treat every user assertion as an UNVERIFIED hypothesis — verify it with a tool call, then state only what the check SHOWED (which may confirm OR refute them). Delete the agreement phrase; lead with the verified finding, not praise."
 fi
 
