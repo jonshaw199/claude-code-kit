@@ -26,4 +26,27 @@ if printf '%s' "$cmd" | grep -Eiq 'gh pr (comment|review)' \
   exit 0
 fi
 
+# DATA-WAREHOUSE CLI GUARD — stop two footguns that make an OAuth-backed SQL CLI (e.g.
+# Snowflake's `snow sql`) hang for minutes and read as "the query is stuck":
+#   (1) a sandboxed run — the sandbox blocks the CLI's OAuth token read / network, so it
+#       hangs forever (this is NOT a foreground-vs-background problem);
+#   (2) an OR inside a JOIN ... ON — it scans both full tables and runs for minutes.
+# Tune the `snow ... sql` matcher to whichever CLI your project uses.
+if printf '%s' "$cmd" | grep -Eiq '\bsnow\b[^|]*\bsql\b'; then
+  sandbox_off=$(printf '%s' "$input" | jq -r '.tool_input.dangerouslyDisableSandbox // false')
+  if [ "$sandbox_off" != "true" ]; then
+    echo "DATA-WAREHOUSE RULE: run this with dangerouslyDisableSandbox:true. The sandbox blocks the CLI's OAuth token read / network, so the query hangs forever (NOT a foreground-vs-background problem)." >&2
+    exit 2
+  fi
+  sqlfile=$(printf '%s' "$cmd" | grep -oE -- '-f[= ]+[^ ]+' | head -1 | sed -E 's/^-f[= ]+//')
+  sqltext=""
+  [ -n "$sqlfile" ] && [ -f "$sqlfile" ] && sqltext=$(cat "$sqlfile")
+  inlineq=$(printf '%s' "$cmd" | grep -oiE -- "(-q|--query)[= ]+.+")
+  check=$(printf '%s\n%s' "$sqltext" "$inlineq")
+  if printf '%s' "$check" | grep -Eiq '\bjoin\b' && printf '%s' "$check" | grep -Eiq '\bon\b[[:space:]]*\([^)]*\bor\b'; then
+    echo "DATA-WAREHOUSE RULE: this query has OR inside a JOIN ... ON, which scans both full tables and hangs for minutes (reads as 'stuck'). Split it into a UNION of two equality joins." >&2
+    exit 2
+  fi
+fi
+
 exit 0
