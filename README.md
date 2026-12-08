@@ -36,8 +36,10 @@ the kit is safe to share and carry between projects.
   replied to automatically.
 - `pre-code-edit.sh` — investigate-first checkpoint: denies an implementation edit unless
   the preceding message named the prior-art pattern being copied.
-- The rest (`post-tool-use`, `notification`, `pre-compact`, `session-start`,
-  `session-end`, `subagent-stop`) are documented no-op stubs to extend.
+- `session-start.sh` — after a context compaction, re-injects `CLAUDE.md` and
+  `.claude/rules/*.md` so project instructions survive the summary.
+- The rest (`post-tool-use`, `notification`, `pre-compact`, `session-end`,
+  `subagent-stop`) are documented no-op stubs to extend.
 
 ## Install
 

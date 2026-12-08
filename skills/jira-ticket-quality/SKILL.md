@@ -42,6 +42,11 @@ Use these rules for every Jira ticket audit, draft, creation, or edit.
 - Never use definitive words such as “only,” “all,” “always,” or “no callers” without an exhaustive, linked check that proves the claim.
 - Call out stale or conflicting evidence instead of silently choosing whichever source fits the ticket.
 
+## No in-scope open questions
+
+- Don't write the ticket while in-scope questions are still open. List them first, then settle each with evidence (an existing rule in code, a prior decision) or move it out of the ticket: implementation details go in a separate fix-plan comment, operational lookups ("which record") go into the acceptance criteria.
+- An **Open question / TODO** label is only for items explicitly out of scope or deferred to a justified spike, never for something the ticket itself depends on.
+
 ## Scope and implementation detail
 
 - State the problem, required outcome, constraints, and known dependencies.
@@ -56,11 +61,11 @@ Use these rules for every Jira ticket audit, draft, creation, or edit.
 - Link to source material instead of reproducing it.
 - Open with a one-line context lead (see Context and tone), then use only the sections the ticket needs. A typical ticket is:
   - **Context** (the one-line lead)
-  - **Why** (or **Background**)
+  - **Why** (or **Background**), about 3 bullets
   - **Scope**
   - **Acceptance criteria**
   - **Out of scope / dependencies** when needed
-  - **References**
+- No investigation dump, and no References section that repeats links already inline.
 
 ## Acceptance criteria
 
