@@ -23,6 +23,7 @@ Use these rules for every Jira ticket audit, draft, creation, or edit.
 ## Consistency across an epic / batch
 
 - Tickets that are siblings under one epic (or any batch of similar tickets) are peers, so they MUST follow the same shape: same section layout (summary / scope / acceptance criteria), same granularity, same title pattern. Fix the template once and apply it to every sibling; when you add or edit one, re-align the rest. Divergent structure across siblings reads as sloppy, check it before creating/sharing. (Same rule applies to parallel sections within one doc.)
+- An epic's description never lists its child tickets (no ticket table, no "related tickets" list). The tracker already shows an epic's children, and a list in the description goes stale. Rules that apply to the children go in Scope or Acceptance criteria.
 
 ## Context and tone
 

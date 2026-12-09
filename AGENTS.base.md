@@ -33,6 +33,12 @@ but in longer form.
   closes with "investigating now" or "let me check X" instead of the action is the
   violation — keep calling tools until the work is actually done, then report what you
   found.
+- **An interactive login is part of running the command.** When a CLI's cached auth is
+  cold and it needs a browser sign-in, re-run it in the foreground (not redirected, long
+  timeout) so the prompt opens — don't stop to ask permission first.
+- **Keep scratch files session-unique.** Write temp queries/scripts to a per-session
+  scratch dir, not a fixed shared path like `/tmp/q.sql`; concurrent sessions overwrite
+  each other's files there.
 
 ## Starting a change (ticket first)
 
