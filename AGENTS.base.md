@@ -15,6 +15,11 @@ but in longer form.
   else in parallel, fetch its current content immediately before making a targeted change,
   and preserve any wording they altered. Editing from a stale copy silently reverts their
   edits.
+- **"Read this" is not "edit this."** A message that only points at docs, posts, or
+  links to read is a request to load context, not to change anything. Read it all, then
+  reply with a short summary and one plain question about what to produce. Without an
+  explicit verb (update / draft / write / post), don't touch shared docs, tickets, or
+  anything outward-facing.
 - **Read a referenced playbook end-to-end before acting.** When a task points at a
   documented runbook, playbook, or skill, read the whole thing first — don't grep for one
   keyword, land on the first hit, and start. These docs are short; first-hit grep skips
