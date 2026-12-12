@@ -44,6 +44,13 @@ but in longer form.
 - **Keep scratch files session-unique.** Write temp queries/scripts to a per-session
   scratch dir, not a fixed shared path like `/tmp/q.sql`; concurrent sessions overwrite
   each other's files there.
+- **Never edit in place with a stream-editor one-liner, and never publish an unchecked
+  file.** `ruby -i -pe` / `perl -i -pe` replace the target with a fresh output file up
+  front; if the script raises mid-run (e.g. a method removed in a newer interpreter), the
+  file is left empty or truncated. Use the editor tool, or read → modify → write with an explicit
+  abort if the substitution didn't match. Before any publish step that reads a file (PR
+  body, ticket, doc update), assert it is non-empty and contains the expected change, and
+  chain with `&&` so a failed edit never gets published.
 
 ## Starting a change (ticket first)
 
