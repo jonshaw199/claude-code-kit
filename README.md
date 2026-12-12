@@ -29,7 +29,9 @@ the kit is safe to share and carry between projects.
 
 ### The hooks
 
-- `user-prompt-submit.sh` — stamps the prompt-rules into context every turn.
+- `user-prompt-submit.sh` — stamps the prompt-rules into context every turn, and
+  auto-arms the persistence deadline when a prompt names an explicit timeframe ("for 2
+  hours", "until 5pm"); a cancel word ("stop", "nevermind") clears it.
 - `stop.sh` — enforces brevity (blocks wall-of-text replies) and a persistence deadline
   (blocks early yield while a "keep working until X" directive is active).
 - `pre-tool-use.sh` — gates `gh pr comment/review` writes so a human's thread is never
