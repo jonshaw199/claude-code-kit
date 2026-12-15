@@ -93,6 +93,9 @@ but in longer form.
 - **Proof, not assertion.** Never state a status (pushed, merged, deployed, on-branch)
   from memory or inference. Verify with a command that can fail (`git ls-remote`,
   `gh pr view`, grep the file) and act on that output. If you can't prove it, say so.
+  A negative ("not deployed") needs the authoritative source: check what is actually
+  running (e.g. the live image's commit), not the history of one of several pipelines
+  that could have put it there.
 - **Mutable state is stale across turns.** A feature flag, a running service, a branch,
   a queue depth, a row count — the user or environment can change any of these between
   your turns. Never restate such a fact from an earlier turn's result; re-check it this
