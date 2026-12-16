@@ -41,6 +41,9 @@ but in longer form.
 - **An interactive login is part of running the command.** When a CLI's cached auth is
   cold and it needs a browser sign-in, re-run it in the foreground (not redirected, long
   timeout) so the prompt opens — don't stop to ask permission first.
+- **Don't wrap commands in the `timeout` utility.** Run test suites, scripts, and other
+  long commands bare (no `timeout 600 …` prefix); if a bound is needed, use the tool
+  harness's own timeout parameter instead.
 - **Keep scratch files session-unique.** Write temp queries/scripts to a per-session
   scratch dir, not a fixed shared path like `/tmp/q.sql`; concurrent sessions overwrite
   each other's files there.

@@ -17,16 +17,16 @@ printf '%s' "$path" | grep -qE '/(src|app|lib|packs)/' || exit 0
 transcript=$(printf '%s' "$input" | jq -r '.transcript_path // empty')
 [ -z "$transcript" ] || [ ! -f "$transcript" ] && exit 0
 
-# Scan the last few assistant text messages (not just the immediate one): the pre-edit
-# justification may not have flushed to the transcript the instant this hook fires.
+# Scan the last few assistant text AND thinking blocks: some sessions record the visible
+# pre-edit message only as a thinking block, so text alone misses the justification.
 last_text=$(jq -rs '
   [ .[] | select(.type == "assistant")
-    | (.message.content // []) | map(select(.type == "text") | .text) | join("\n")
-    | select(length > 0) ] | .[-3:] | join("\n")
+    | (.message.content // []) | map(select(.type == "text" or .type == "thinking") | (.text // .thinking // ""))
+    | join("\n") | select(length > 0) ] | .[-6:] | join("\n")
 ' "$transcript" 2>/dev/null)
 
 # Justified if the preceding message grounds the change in prior art / an existing pattern.
-if printf '%s' "$last_text" | grep -qiE 'prior art|existing pattern|modeled on|same pattern as|grounded in|follows? the .* pattern|per the checkpoint'; then
+if printf '%s' "$last_text" | grep -qiE 'prior art|existing pattern|modeled on|same pattern as|grounded in|follow(s|ing)? the .* pattern|per the checkpoint'; then
   exit 0
 fi
 
