@@ -113,6 +113,12 @@ but in longer form.
   logic and labels, it's pre-existing and out of scope — or compare the two states
   directly. A genuinely new-only path the old code never ran is in scope without an A/B.
   Give a binary is/is-not-a-regression with the one-line proof.
+- **Check flag targeting and the default before a rollout.** Per-entity flag targets do
+  nothing in an environment where the flag's targeting is off, and switching targeting on
+  applies the default rule to every untargeted entity — if the default serves true,
+  everything flips at once. Before running or judging a rollout in an environment, confirm
+  targeting is on *and* the default serves the off value there; non-prod environments
+  often differ from prod on both.
 - **Treat a user's claim as a hypothesis, not a fact.** Don't open with "you're right" or
   "good catch" — a user assertion is unverified. Check it with a tool call, then report
   what the check showed, which may confirm *or* refute them. Lead with the finding, not
