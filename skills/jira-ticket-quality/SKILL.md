@@ -43,6 +43,11 @@ Use these rules for every Jira ticket audit, draft, creation, or edit.
 - Never use definitive words such as “only,” “all,” “always,” or “no callers” without an exhaustive, linked check that proves the claim.
 - Call out stale or conflicting evidence instead of silently choosing whichever source fits the ticket.
 
+## Proof screenshots
+
+- Proof images for a ticket go in the ticket itself: attach them and show them inline in the description. Never put them in a separate doc and link to it.
+- If your Jira tool can't upload files, use the REST API: `POST /rest/api/3/issue/<KEY>/attachments` (header `X-Atlassian-Token: no-check`, multipart `file=@shot.png`), then GET the body field as wiki markup via `/rest/api/2`, add `!shot.png|width=800!` lines, and PUT it back via `/rest/api/2`. Jira turns those lines into inline images.
+
 ## No in-scope open questions
 
 - Don't write the ticket while in-scope questions are still open. List them first, then settle each with evidence (an existing rule in code, a prior decision) or move it out of the ticket: implementation details go in a separate fix-plan comment, operational lookups ("which record") go into the acceptance criteria.
